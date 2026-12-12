@@ -3,6 +3,10 @@ import { buildContent, type SiteContent, type SiteDocument } from "./model";
 
 export const DEFAULT_LOCALE = "en";
 
+/** What the switcher shows: the code, except where a region is the point. */
+export const localeLabel = (locale: string) =>
+	locale === "pt" ? "PT-BR" : locale.toUpperCase();
+
 export type Loader<T> = {
 	/** Locales that actually have this document. */
 	LOCALES: readonly string[];
@@ -27,9 +31,12 @@ function createLoader<T>(
 ): Loader<T> {
 	const path = (locale: string) => `./${locale}/${name}`;
 
+	// The default leads, so the switcher reads EN DE PT; the rest stay alphabetical.
 	const LOCALES = Object.keys(modules)
 		.map((key) => key.slice("./".length, -`/${name}`.length))
-		.sort();
+		.sort((a, b) =>
+			a === DEFAULT_LOCALE ? -1 : b === DEFAULT_LOCALE ? 1 : a.localeCompare(b),
+		);
 
 	/** The dynamic import is cached by the module registry anyway; this map is
 	 *  what answers "is this language ready?" synchronously. */

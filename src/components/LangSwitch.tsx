@@ -1,7 +1,7 @@
 import { useNavigate } from "@tanstack/react-router";
 import clsx from "clsx";
 import { useEffect, useId, useRef, useState } from "react";
-import { DEFAULT_LOCALE, siteContent } from "../content/load";
+import { DEFAULT_LOCALE, localeLabel, siteContent } from "../content/load";
 import { useLanguage, useT } from "../lib/lang-context";
 import type { ExtraLang } from "../routes/__root";
 
@@ -90,7 +90,7 @@ export function LangSwitch() {
 					"flex items-center gap-1 border-accent-line bg-transparent text-accent hover:border-accent",
 				)}
 			>
-				{lang.toUpperCase()}
+				{localeLabel(lang)}
 				<span aria-hidden="true" className="text-[0.7rem] leading-none">
 					▾
 				</span>
@@ -122,7 +122,7 @@ export function LangSwitch() {
 										: "border-transparent bg-transparent text-accent hover:border-accent",
 								)}
 							>
-								{code.toUpperCase()}
+								{localeLabel(code)}
 							</button>
 						);
 					})}
