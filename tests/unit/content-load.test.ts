@@ -3,8 +3,8 @@ import { cvContent, DEFAULT_LOCALE, siteContent } from "../../src/content/load";
 
 describe("loadContent", () => {
 	it("discovers one locale per content directory", () => {
-		expect(siteContent.LOCALES).toEqual(["de", "en", "pt"]);
-		expect(cvContent.LOCALES).toEqual(["de", "en"]);
+		expect(siteContent.LOCALES).toEqual(["en", "de", "pt"]);
+		expect(cvContent.LOCALES).toEqual(["en", "de"]);
 	});
 
 	it("falls back to English for a locale with no document", async () => {
