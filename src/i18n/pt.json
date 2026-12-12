@@ -6,12 +6,6 @@
 	"theme": {
 		"toggle": "Toggle theme"
 	},
-	"nav": {
-		"intro": "Introduction",
-		"care": "What I care about",
-		"projects": "Projects",
-		"elsewhere": "Elsewhere"
-	},
 	"projects": {
 		"title": "Projects",
 		"expandAll": "Expand all",
@@ -26,8 +20,7 @@
 	"elsewhere": {
 		"title": "Elsewhere",
 		"paper": "IEEE paper ↗",
-		"cvLink": "Curriculum vitæ →",
-		"colophon": "Set in JetBrains Mono and Newsreader."
+		"cvLink": "Curriculum vitæ →"
 	},
 	"sidebar": {
 		"portrait": "portrait · drop yours here"

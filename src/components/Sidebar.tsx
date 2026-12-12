@@ -20,9 +20,6 @@ export function Sidebar() {
 					/>
 				</div>
 
-				<SectionNav />
-				<div className="h-px bg-rule" />
-
 				<div className="font-mono text-mut text-tag leading-prose">
 					{content.frontmatter.location}
 					<br />
@@ -53,36 +50,6 @@ export function Sidebar() {
 				</div>
 			</div>
 		</aside>
-	);
-}
-
-function SectionNav() {
-	const { t } = useLanguage();
-	const sections = [
-		{ n: "01", href: "#intro", label: t("nav.intro") },
-		{ n: "02", href: "#care", label: t("nav.care") },
-		{ n: "03", href: "#projects", label: t("nav.projects") },
-		{ n: "04", href: "#elsewhere", label: t("nav.elsewhere") },
-	];
-
-	return (
-		<nav className="flex gap-3">
-			<div className="w-0.5 shrink-0 bg-rule" />
-			<div className="flex flex-1 flex-col gap-3">
-				{sections.map((section) => (
-					<a
-						key={section.href}
-						href={section.href}
-						className="flex items-baseline gap-2 text-inherit hover:no-underline"
-					>
-						<span className="font-mono text-mut-2 text-tag">{section.n}</span>
-						<span className="font-mono text-mut text-tag uppercase tracking-tag hover:text-accent">
-							{section.label}
-						</span>
-					</a>
-				))}
-			</div>
-		</nav>
 	);
 }
 

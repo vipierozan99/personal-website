@@ -108,16 +108,6 @@ describe("document structure", () => {
 				expect(level - Math.max(...levels.slice(0, i))).toBeLessThan(2);
 		}
 	});
-
-	it("resolves every sidebar anchor to a section on the page", () => {
-		const targets = [...home.querySelectorAll('a[href^="#"]')].map((a) =>
-			(a.getAttribute("href") ?? "").slice(1),
-		);
-		expect(targets.length).toBeGreaterThan(0);
-
-		const missing = targets.filter((id) => !home.querySelector(`#${id}`));
-		expect(missing).toEqual([]);
-	});
 });
 
 describe("view transitions", () => {

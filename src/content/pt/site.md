@@ -3,7 +3,7 @@ locale: pt
 role: Technical lead · Berlin
 subtitle: Backend and systems engineer in Berlin.
 location: Berlin, since 2022.
-before: "Before: Florianópolis, Aachen."
+before: "Before: Joinville, Aachen."
 person:
   name: Victor Pierozan
   email: victorpierozan@gmail.com
@@ -13,17 +13,27 @@ person:
   paper: https://ieeexplore.ieee.org/document/9965059
 ---
 
-Since 2022 I've been at Noah Labs building cardiac medical devices, now as
-technical lead with a team of four across backend, web and mobile. In that time
-I've rebuilt the platform's backend, its clinician web application, and its
-patient mobile app, and designed and shipped Vox, an API that detects
-heart-failure deterioration from a patient's voice, from an empty repository to
-production. Along the way: Kafka (Redpanda) streaming for device telemetry,
-Postgres-backed job queues, webhook delivery with real ordering guarantees,
-integrations with four cardiac implant vendors, and the IEC 62304, GDPR and
-SOC 2 apparatus that comes with clinical software. Before that, mechatronics
-engineering at UFSC in Brazil with a year at RWTH Aachen, and a paper on
-[detecting engine knock from automotive ECU data](https://ieeexplore.ieee.org/document/9965059).
+The software I like writing is the kind where I get to see what it did. I
+started shipping at an agency during college, building React and React Native
+apps for a national broadcaster and a bank, usually handed whatever nobody
+there had done before. My mechatronics degree at UFSC, with a year at RWTH
+Aachen, moved the feedback to machines: research on Renault ECU data, detecting
+faults and engine knock, and later leaks found in a water network's flow
+telemetry.
+
+Then four years at Noah Labs in Berlin, where it was clinicians and patients,
+on a medical device platform for heart failure. I started on its backend,
+written from an empty repository, moved across to its clinician and patient
+apps, and ended as technical lead of four, designing Vox, the platform's voice
+biomarker for heart-failure deterioration, end to end. More than 2,000 patients
+were followed through it, and clinicians saw each of them in one place: implant
+transmissions from four vendors, readings from their home devices and what
+their voice was saying, next to medication plans, questionnaires and escalating
+alerts. So it had to be right: no data lost or duplicated, no implant gone
+quiet unnoticed. Then it had to stay right as the team grew, which meant making
+correctness cheap: a preview environment for every pull request, a simulated
+patient through the whole pipeline, and regulatory evidence that CI produces
+on its own.
 
 > What I care about is software that works, correctly and all the time, and
 > that's also comfortable to build in and fast enough to respect the hardware
