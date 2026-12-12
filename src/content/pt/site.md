@@ -78,7 +78,7 @@ Traces and metrics for Procrastinate, the Postgres-backed Python task queue.
 
 Producer spans when a job is deferred, batches included, and a consumer span
 when a worker runs it, linked across the queue by trace context carried in the
-job itself. Spans follow the messaging semantic conventions; metrics cover
+job itself. Spans follow the messaging semantic conventions, metrics cover
 active jobs, outcomes and durations.
 ::
 
@@ -95,7 +95,7 @@ Detecting engine knock from automotive ECU data.
 
 Published out of UFSC: detecting engine knock from data an ECU already emits,
 without adding a sensor. Signal processing on cheap, noisy, real-world
-automotive data — the first time I had to care about what the hardware could
+automotive data, the first time I had to care about what the hardware could
 actually give me.
 ::
 
