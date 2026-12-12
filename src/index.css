@@ -133,16 +133,15 @@
  */
 :root {
 	color-scheme: light;
-	/* Warm paper, near-black ink, oxide accent — and the dark counterparts:
-	   cool slate, warm off-white, apricot. Named so a scope can pin either set. */
+
 	--paper-light: oklch(98.5% 0.004 91);
-	--ink-light: oklch(19.5% 0.012 100);
-	--accent-light: oklch(42.2% 0.105 37);
-	--accent-2-light: oklch(58.5% 0.152 39);
-	--paper-dark: oklch(26.4% 0.006 258);
-	--ink-dark: oklch(95% 0.011 85);
-	--accent-dark: oklch(73.4% 0.138 44);
-	--accent-2-dark: oklch(77.9% 0.11 50);
+	--ink-light: oklch(19.5% 0.012 91);
+	--accent-light: oklch(48.7% 0.113 241);
+	--accent-2-light: oklch(56.9% 0.146 246);
+	--paper-dark: oklch(26.5% 0.004 91);
+	--ink-dark: oklch(95% 0.012 100);
+	--accent-dark: oklch(74.9% 0.128 261.6);
+	--accent-2-dark: oklch(78.7% 0.107 265.7);
 
 	--paper: var(--paper-light);
 	--ink: var(--ink-light);
