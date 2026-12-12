@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Dev-only tooling; its strings must not become production utilities. */
+@source not "./dev";
 
 /* Rare escape hatch for utilities that must branch on theme; the token system
    below makes it unnecessary for color. */
