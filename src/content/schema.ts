@@ -49,34 +49,10 @@ const projectSchema = z.strictObject({
 	stack: z.string().min(1),
 });
 
-/**
- * `::topic{#id label= projects=}` — body is the one-paragraph gloss.
- * `projects` names the ::project ids this topic cross-lights, "·"-separated.
- */
-const topicSchema = z.strictObject({
-	id: z.string().min(1),
-	label: z.string().min(1),
-	projects: z.string().optional(),
-});
-
-/**
- * `::person{#id name= subject=}` — body is the note; a final paragraph made
- * only of links becomes the card's link list.
- */
-const personSchema = z.strictObject({
-	id: z.string().min(1),
-	name: z.string().min(1),
-	subject: z.string().min(1),
-});
-
 export type ProjectAttrs = z.infer<typeof projectSchema>;
-export type TopicAttrs = z.infer<typeof topicSchema>;
-export type PersonAttrs = z.infer<typeof personSchema>;
 
 export const SPEC = {
 	project: { attrs: projectSchema, invariant: ["year", "href", "stack"] },
-	topic: { attrs: topicSchema, invariant: ["projects"] },
-	person: { attrs: personSchema, invariant: [] },
 } as const satisfies Record<
 	string,
 	{ attrs: z.ZodType; invariant: readonly string[] }

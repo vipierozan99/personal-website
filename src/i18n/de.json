@@ -10,8 +10,6 @@
 		"intro": "Introduction",
 		"care": "What I care about",
 		"projects": "Projects",
-		"people": "People I follow",
-		"topics": "Talking about",
 		"elsewhere": "Elsewhere"
 	},
 	"projects": {
@@ -21,21 +19,9 @@
 		"newest": "Newest",
 		"oldest": "Oldest"
 	},
-	"people": {
-		"title": "People I follow",
-		"count": "{count, plural, one {# person} other {# people}}"
-	},
-	"topics": {
-		"title": "Talking about",
-		"glossesOn": "Glosses on",
-		"glossesOff": "Glosses off"
-	},
 	"panel": {
 		"showAll": "Show all {label}",
-		"collapse": "Collapse {label}",
-		"projects": "projects",
-		"people": "people",
-		"topics": "{count} topics"
+		"collapse": "Collapse {label}"
 	},
 	"elsewhere": {
 		"title": "Elsewhere",
@@ -44,10 +30,7 @@
 		"colophon": "Set in JetBrains Mono and Newsreader."
 	},
 	"sidebar": {
-		"portrait": "portrait · drop yours here",
-		"hint": "Hover a topic or a project — the other column answers.",
-		"hintTopic": "Lit: what came of “{topic}”",
-		"hintProject": "Lit: what {project} is made of"
+		"portrait": "portrait · drop yours here"
 	},
 	"contact": {
 		"copy": "Copy email",

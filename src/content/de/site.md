@@ -30,35 +30,54 @@ engineering at UFSC in Brazil with a year at RWTH Aachen, and a paper on
 > it runs on. Those pull in the same direction far more often than people
 > assume.
 
-Things I'd rather be talking about. If any of it is your thing too, come find
-me.
 
-::project{#vox title="Vox" meta="Noah Labs" link="Read more →" year=2024 href="https://noah-labs.com" stack="Python · Kafka · Postgres · Signal processing"}
-An API that detects heart-failure deterioration from a patient's voice.
+::project{#karpaoke title="Karpaoke" meta="Side project" link="Source ↗" year=2026 href="https://github.com/vipierozan99/karpaoke" stack="Rust · Python · Audio analysis · 3D simulation"}
+An animatronic fish that sings and dances along to whatever music is playing.
 
-Designed and shipped from an empty repository to production: audio capture on
-the patient app, a signal-processing pipeline behind an API, and a
-clinician-facing result surface. The interesting parts were the guarantees —
-every recording accounted for, every result attributable, and the IEC 62304
-paperwork produced as a by-product of how the system was built rather than
-bolted on afterwards.
+Most singing fish open their mouth whenever the volume crosses a threshold, so
+they "sing" the drum fills and lag the sound. Here the mouth follows the vocals
+only, split out of the song offline, and the tail and head follow the drums,
+read as a rhythm rather than as loud moments. Each joint is commanded early
+enough to make up for its motor's lag, and several fish cast themselves as a
+lead and backing singers. No hardware yet: the fish live in a 3D simulator with
+a model of the actuators.
 ::
 
-::project{#cv title="Curriculum vitæ" meta="React · Tailwind" link="Open the CV →" year=2025 href="/cv" stack="React · Tailwind · Print CSS"}
-A CV that is a website and prints as a document.
+::project{#solid-native title="Solid Native" meta="Open source · npm" link="Source ↗" year=2026 href="https://github.com/vipierozan99/solid-native" stack="TypeScript · C++ · React Native · Solid"}
+Solid 2.0 rendering through React Native's Fabric, with no React in the app.
 
-One source of truth that renders as a website and prints as a real document —
-page breaks, print-only chrome removal, no scaled-down screenshot of a page.
-Deployed as static files.
+A native layer for Solid on React Native's bridgeless architecture: a renderer
+that commits once per task, on par with React or faster on the benchmark, plus
+UI-thread animations and transitions, gestures, a recycling list, native
+navigation, Expo modules, fast refresh and DevTools. Android only so far, with
+an early release on npm.
 ::
 
-::project{#site title="This site" meta="React · Vite" link="Source →" year=2026 href="https://github.com/vipierozan99" stack="React · Vite · Tailwind"}
-Prerendered to static HTML, hydrated on load. No analytics.
+::project{#rowform title="rowform" meta="Open source · Python" link="Source ↗" year=2026 href="https://github.com/vipierozan99/rowform" stack="Python · SQLAlchemy · asyncio · Postgres"}
+SQLAlchemy's SQL, schema and transactions. Typed dataclass rows. No ORM session.
 
-No analytics, no cookie banner, because there is nothing to consent to.
-Prerendered to static HTML at build time, so it reads fine with JavaScript
-off — scripts only add the theme toggle, the cross-highlighting and the
-reading controls.
+One declaration is a real table, real Core expressions and a plain dataclass,
+filled from the driver's rows by a generated function. Nothing is implicit: no
+lazy loads, no expiry on commit, no autoflush, so every round trip is a
+statement you wrote and a test can count them. It runs inside a transaction you
+already have, so it can be adopted one query at a time.
+::
+
+::project{#otel-procrastinate title="OpenTelemetry for Procrastinate" meta="Open source · Python" link="Source ↗" year=2026 href="https://github.com/vipierozan99/opentelemetry-instrumentation-procrastinate" stack="Python · OpenTelemetry · Postgres"}
+Traces and metrics for Procrastinate, the Postgres-backed Python task queue.
+
+Producer spans when a job is deferred, batches included, and a consumer span
+when a worker runs it, linked across the queue by trace context carried in the
+job itself. Spans follow the messaging semantic conventions; metrics cover
+active jobs, outcomes and durations.
+::
+
+::project{#pydantic-unset title="pydantic_unset" meta="Open source · Python" link="Source ↗" year=2024 href="https://github.com/vipierozan99/pydantic_unset" stack="Python · Pydantic"}
+A sentinel for "not provided", distinct from None, that Pydantic understands.
+
+For models where a missing field and an explicit null mean different things.
+`Unset` is falsy, validates from Python and JSON, and serialises as null, so a
+partial update can tell "leave it" from "clear it".
 ::
 
 ::project{#knock title="Engine knock detection" meta="IEEE · UFSC" link="Read the paper ↗" year=2022 href="https://ieeexplore.ieee.org/document/9965059" stack="Python · Signal processing · Embedded"}
@@ -70,97 +89,10 @@ automotive data — the first time I had to care about what the hardware could
 actually give me.
 ::
 
-::topic{#delivery-guarantees label="Transactional and delivery guarantees" projects="vox"}
-Exactly-once is a lie you can still engineer around. Outbox tables, idempotency
-keys, and knowing which of the two you actually need.
-::
+::project{#tm4c-hal title="tm4c-hal" meta="Rust Embedded" link="The pull request ↗" year=2021 href="https://github.com/rust-embedded-community/tm4c-hal/pull/46" stack="Rust · Embedded · Cortex-M4"}
+ADC support for the Rust HAL of TI's TM4C microcontrollers.
 
-::topic{#consistency label="Consistency guarantees in distributed systems" projects="vox"}
-Linearizable, causal, eventual — picking deliberately instead of inheriting
-whatever the database gave you.
-::
-
-::topic{#local-first label="Local-first software design" projects="cv"}
-The network is an optimisation, not a prerequisite. Sync as a property of the
-data model.
-::
-
-::topic{#event-driven label="Event-driven architectures and backpressure" projects="vox"}
-Kafka and friends. What happens when the consumer is slower than the producer,
-which is always.
-::
-
-::topic{#zero-downtime label="Zero-downtime deployments and schema evolution" projects="vox"}
-Expand, migrate, contract. Two versions of the code reading the same rows
-without either noticing.
-::
-
-::topic{#reliability label="Reliability through design" projects="vox · site"}
-Systems that don't exist shouldn't have bugs. The cheapest component is the one
-you deleted.
-::
-
-::topic{#type-systems label="Type system expressiveness and correctness guarantees"}
-Making the illegal states unrepresentable, and knowing when the type gymnastics
-stop paying.
-::
-
-::topic{#ergonomics label="Developer ergonomics and tooling you can reason about" projects="cv · site"}
-Build systems you can explain. Errors that say what to do next.
-::
-
-::topic{#perf-abstractions label="Performance implications of language abstractions" projects="site"}
-What that iterator actually compiles to, and whether it matters here.
-::
-
-::topic{#cpu-cache label="CPU cache behaviour and memory-efficient code patterns" projects="knock"}
-Data layout beats algorithmic cleverness more often than is comfortable.
-::
-
-::topic{#columnar label="Columnar databases, query optimisation, parallel data processing"}
-Vectorised execution, predicate pushdown, and reading query plans for fun.
-::
-
-::topic{#complexity label="Algorithmic complexity and scalability limits" projects="knock"}
-Where the curve bends, and what the constant factor is doing in the meantime.
-::
-
-::topic{#agent-evals label="Agent evaluation and failure modes" projects="vox"}
-How you know an agent is working, and what it looks like when it quietly isn't.
-::
-
-::topic{#agent-context label="Context management and memory architectures for agents"}
-What to keep, what to summarise, what to forget on purpose.
-::
-
-::topic{#codesign label="Hardware-software codesign" projects="knock"}
-Left over from mechatronics. Software that knows what it's running on.
-::
-
-::person{#one name="First Last" subject="Databases"}
-Five lines of why you read them, in your own voice. Enough room to name the
-specific argument that changed your mind, say where you disagree, and point at
-the one piece someone should start with. Anything shorter is a directory entry.
-
-[site ↗](#) [the post ↗](#)
-::
-
-::person{#two name="First Last" subject="Distributed systems"}
-Second entry. The left band is a fixed width so the names line up down the page
-and can be scanned without reading; on a narrow window the band drops above the
-paragraph and the card becomes a stack.
-
-[site ↗](#)
-::
-
-::person{#three name="First Last" subject="Local-first"}
-Third entry. Placeholder until the real list is ready.
-
-[site ↗](#) [talk ↗](#)
-::
-
-::person{#four name="First Last" subject="Agents"}
-Fourth entry. Placeholder.
-
-[site ↗](#)
+A draft of an ADC abstraction for the community embedded HAL, written for a
+personal project on a TM4C123 Launchpad. Still open: embedded-hal's own ADC
+API was too immature to settle on a shape.
 ::

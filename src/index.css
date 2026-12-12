@@ -284,7 +284,7 @@
 	/*
 	 * Two voices, and the mono leads: it sets the body, every piece of prose
 	 * and all of the UI. The serif is kept for the things that name something —
-	 * the h1, project titles, people, topics — and for the two italic moments,
+	 * the h1, project titles — and for the two italic moments,
 	 * which only it can set (see the @font-face note above).
 	 *
 	 * Pairing them needs one correction no token name can carry. JetBrains
@@ -297,7 +297,7 @@
 	 * rem throughout so a reader's browser font preference scales the page.
 	 */
 	--text-tag: 0.625rem; /* 10px — ALL mono UI: tags, labels, pills, nav */
-	--text-title: 1.375rem; /* 22px — serif headings: projects, people */
+	--text-title: 1.375rem; /* 22px — serif headings: project titles */
 	--text-lede: clamp(1.1875rem, 2.5vw, 1.375rem); /* subtitle, pull quote */
 	--text-display: clamp(2.375rem, 6vw, 3.875rem); /* the h1 */
 

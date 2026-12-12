@@ -1,12 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import clsx from "clsx";
 import { useMemo, useState } from "react";
 import type { Project } from "../../content/model";
-import { useHighlight } from "../../lib/highlight-context";
 import { useLanguage } from "../../lib/lang-context";
 import { byYear } from "../../lib/sort";
 import { crossfade } from "../../lib/transitions";
-import { Panel } from "../Panel";
 import { InlineProse, Prose } from "../Prose";
 import { SectionHeader } from "../SectionHeader";
 import { headerButton } from "../styles";
@@ -49,7 +46,7 @@ export function Projects() {
 					{newestFirst ? t("projects.newest") : t("projects.oldest")}
 				</button>
 			</SectionHeader>
-			<Panel label={t("panel.projects")}>
+			<div>
 				{sorted.map((project) => (
 					<Row
 						key={project.id}
@@ -66,7 +63,7 @@ export function Projects() {
 						}
 					/>
 				))}
-			</Panel>
+			</div>
 		</section>
 	);
 }
@@ -80,24 +77,15 @@ function Row({
 	open: boolean;
 	toggle: () => void;
 }) {
-	const { setHover, projectLit } = useHighlight();
-
 	return (
 		<div
-			className={clsx(
-				"border-rule-2 border-b transition-opacity duration-200",
-				!projectLit(project.id) && "opacity-35",
-			)}
+			className="border-rule-2 border-b"
 			style={{ viewTransitionName: `proj-${project.id}` }}
 		>
 			<button
 				type="button"
 				onClick={toggle}
 				aria-expanded={open}
-				onMouseEnter={() => setHover({ kind: "project", id: project.id })}
-				onMouseLeave={() => setHover(null)}
-				onFocus={() => setHover({ kind: "project", id: project.id })}
-				onBlur={() => setHover(null)}
 				className="grid w-full cursor-pointer grid-cols-[2rem_1fr_1rem] items-baseline gap-3 py-3 pr-1.5 text-left transition-colors duration-150 hover:bg-row-hover"
 			>
 				<span className="font-mono text-accent-2 text-tag">{project.year}</span>

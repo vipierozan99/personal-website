@@ -13,7 +13,7 @@ export function Panel({
 	label,
 	children,
 }: {
-	/** Already-localized noun for the button, e.g. "projects" or "15 topics". */
+	/** Already-localized noun for the button, e.g. "projects". */
 	label: string;
 	children: ReactNode;
 }) {
