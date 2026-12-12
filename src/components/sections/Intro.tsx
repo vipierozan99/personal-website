@@ -29,9 +29,11 @@ export function Intro() {
 				</p>
 			</div>
 
-			<div className="prose-body text-ink-2">
-				<Prose value={intro.lead} />
-			</div>
+			{intro.lead.nodes.length > 0 && (
+				<div className="prose-body text-ink-2">
+					<Prose value={intro.lead} />
+				</div>
+			)}
 		</section>
 	);
 }
