@@ -13,27 +13,30 @@ person:
   paper: https://ieeexplore.ieee.org/document/9965059
 ---
 
-The software I like writing is the kind where I get to see what it did. I
-started shipping at an agency during college, building React and React Native
-apps for a national broadcaster and a bank, usually handed whatever nobody
-there had done before. My mechatronics degree at UFSC, with a year at RWTH
-Aachen, moved the feedback to machines: research on Renault ECU data, detecting
-faults and engine knock, and later leaks found in a water network's flow
+I started shipping at an agency during college, building React and React
+Native apps for a national broadcaster and a bank, usually handed whatever
+nobody there had done before. My mechatronics degree at UFSC, with a semester at
+RWTH Aachen, took me closer to the machines, researching faults and engine
+knock in Renault ECU data and later finding leaks in a water network's flow
 telemetry.
 
-Then four years at Noah Labs in Berlin, where it was clinicians and patients,
-on a medical device platform for heart failure. I started on its backend,
-from scratch, moved across to its clinician and patient
-apps, and ended as technical lead of a small team, designing Vox, the platform's voice
-biomarker for heart-failure deterioration, end to end. More than 2,000 patients
-were followed through it, and clinicians saw each of them in one place: implant
-transmissions from four vendors, readings from their home devices and what
-their voice was saying, next to medication plans, questionnaires and escalating
-alerts. So it had to be right: no data lost or duplicated, no implant gone
-quiet unnoticed. Then it had to stay right as the team grew, which meant making
-correctness cheap: a preview environment for every pull request, automated migrations & releases, a simulated
-patient through the whole pipeline, and regulatory evidence that CI produces
-on its own.
+Then four years at Noah Labs in Berlin, on a medical device platform for heart
+failure. I started on its backend from scratch, moved across to the clinician
+and patient apps, and ended as technical lead of a small team. The last big
+piece was Vox, the platform's voice biomarker, where R&D had the model and my
+job was turning it into something patients could actually use, designing the
+architecture, the infrastructure and how it gets deployed.
+
+More than 2,000 patients were followed through it. Clinicians saw each of them
+in one place: implant transmissions from four vendors, readings from their
+home devices and what their voice was saying, next to their medication plans,
+questionnaires and alerts.
+
+So it had to be right, no data lost or duplicated, no implant going quiet
+without anyone noticing. Then it had to stay right as the team grew, which
+meant making correctness cheap: a preview environment for every pull request,
+automated migrations & releases, a simulated patient through the whole
+pipeline and regulatory evidence that CI produces on its own.
 
 > What I care about is software that works, correctly and all the time, and
 > that's also comfortable to build in and fast enough to respect the hardware
@@ -77,7 +80,7 @@ Traces and metrics for Procrastinate, the Postgres-backed Python task queue.
 
 Producer spans when a job is deferred, batches included, and a consumer span
 when a worker runs it, linked across the queue by trace context carried in the
-job itself. Spans follow the messaging semantic conventions; metrics cover
+job itself. Spans follow the messaging semantic conventions, metrics cover
 active jobs, outcomes and durations.
 ::
 
@@ -94,7 +97,7 @@ Detecting engine knock from automotive ECU data.
 
 Published out of UFSC: detecting engine knock from data an ECU already emits,
 without adding a sensor. Signal processing on cheap, noisy, real-world
-automotive data — the first time I had to care about what the hardware could
+automotive data, the first time I had to care about what the hardware could
 actually give me.
 ::
 
