@@ -34,7 +34,13 @@ describe("buildContent", () => {
 		const { intro } = buildContent(await document(source));
 		expect(intro.bio.nodes.length).toBeGreaterThan(0);
 		expect(intro.quote.nodes.length).toBeGreaterThan(0);
-		expect(intro.lead.nodes.length).toBeGreaterThan(0);
+		expect(intro.lead.nodes).toEqual([]);
+	});
+
+	it("keeps a line after the pull quote as the lead", async () => {
+		const mangled = source.replace("> assume.\n", "> assume.\n\nA lead.\n");
+		const { intro } = buildContent(await document(mangled));
+		expect(intro.lead.nodes).toHaveLength(1);
 	});
 
 	/**

@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import clsx from "clsx";
 import { useMemo, useState } from "react";
 import type { Project } from "../../content/model";
 import { useLanguage } from "../../lib/lang-context";
@@ -27,12 +28,10 @@ export function Projects() {
 					type="button"
 					className={headerButton}
 					onClick={() =>
-						crossfade(() =>
-							setOpen(
-								allOpen
-									? new Set()
-									: new Set(content.projects.map((project) => project.id)),
-							),
+						setOpen(
+							allOpen
+								? new Set()
+								: new Set(content.projects.map((project) => project.id)),
 						)
 					}
 				>
@@ -53,13 +52,11 @@ export function Projects() {
 						project={project}
 						open={open.has(project.id)}
 						toggle={() =>
-							crossfade(() =>
-								setOpen((current) => {
-									const next = new Set(current);
-									if (!next.delete(project.id)) next.add(project.id);
-									return next;
-								}),
-							)
+							setOpen((current) => {
+								const next = new Set(current);
+								if (!next.delete(project.id)) next.add(project.id);
+								return next;
+							})
 						}
 					/>
 				))}
@@ -80,6 +77,8 @@ function Row({
 	return (
 		<div
 			className="border-rule-2 border-b"
+			// Only the sort runs a view transition; expanding is a CSS transition,
+			// because a view transition takes every click for its whole run.
 			style={{ viewTransitionName: `proj-${project.id}` }}
 		>
 			<button
@@ -109,26 +108,36 @@ function Row({
 					{open ? "−" : "+"}
 				</span>
 			</button>
-			{open && (
-				<div className="pr-1.5 pb-4 pl-12">
-					<div className="flex flex-col gap-3 border-accent-soft border-l-2 pl-4">
-						<div className="prose-body text-ink-2">
-							<Prose value={project.detail} />
+			{/* 0fr→1fr animates the real height, so the rows below and the footer
+			    move with it, and a click mid-run reverses from where it is. */}
+			<div
+				className={clsx(
+					"grid transition-[grid-template-rows,opacity] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]",
+					open ? "grid-rows-[1fr]" : "grid-rows-[0fr] opacity-0",
+				)}
+				inert={!open}
+			>
+				<div className="min-h-0 overflow-hidden">
+					<div className="pr-1.5 pb-4 pl-12">
+						<div className="flex flex-col gap-3 border-accent-soft border-l-2 pl-4">
+							<div className="prose-body text-ink-2">
+								<Prose value={project.detail} />
+							</div>
+							<span className="flex flex-wrap gap-1">
+								{project.stack.map((chip) => (
+									<span
+										key={chip}
+										className="rounded-full bg-chip px-2 py-1 font-mono text-mut text-tag"
+									>
+										{chip}
+									</span>
+								))}
+							</span>
+							<ProjectLink href={project.href} label={project.link} />
 						</div>
-						<span className="flex flex-wrap gap-1">
-							{project.stack.map((chip) => (
-								<span
-									key={chip}
-									className="rounded-full bg-chip px-2 py-1 font-mono text-mut text-tag"
-								>
-									{chip}
-								</span>
-							))}
-						</span>
-						<ProjectLink href={project.href} label={project.link} />
 					</div>
 				</div>
-			)}
+			</div>
 		</div>
 	);
 }
