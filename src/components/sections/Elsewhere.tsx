@@ -34,10 +34,6 @@ export function Elsewhere() {
 			<Link to="/cv" search className={rowLink}>
 				{t("elsewhere.cvLink")}
 			</Link>
-			<div className="flex-1" />
-			<span className="font-mono text-mut text-tag leading-prose">
-				{t("elsewhere.colophon")}
-			</span>
 		</section>
 	);
 }
