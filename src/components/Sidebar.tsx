@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import portrait from "../assets/portrait.jpeg";
-import { useHighlight } from "../lib/highlight-context";
 import { useLanguage } from "../lib/lang-context";
 import { useCopy } from "../lib/useCopy";
 
@@ -29,8 +28,6 @@ export function Sidebar() {
 					<br />
 					{content.frontmatter.before}
 				</div>
-
-				<HintBox />
 
 				<div className="flex flex-col gap-2 font-mono text-ink-3 text-tag">
 					<CopyEmailRow email={person.email} />
@@ -65,9 +62,7 @@ function SectionNav() {
 		{ n: "01", href: "#intro", label: t("nav.intro") },
 		{ n: "02", href: "#care", label: t("nav.care") },
 		{ n: "03", href: "#projects", label: t("nav.projects") },
-		{ n: "04", href: "#people", label: t("nav.people") },
-		{ n: "05", href: "#topics", label: t("nav.topics") },
-		{ n: "06", href: "#elsewhere", label: t("nav.elsewhere") },
+		{ n: "04", href: "#elsewhere", label: t("nav.elsewhere") },
 	];
 
 	return (
@@ -88,28 +83,6 @@ function SectionNav() {
 				))}
 			</div>
 		</nav>
-	);
-}
-
-/** Narrates the topic↔project cross-light for whatever is under the pointer. */
-function HintBox() {
-	const { content, t } = useLanguage();
-	const { hover } = useHighlight();
-
-	let hint = t("sidebar.hint");
-	if (hover?.kind === "topic") {
-		const topic = content.topics.find((entry) => entry.id === hover.id);
-		if (topic)
-			hint = t("sidebar.hintTopic", { topic: topic.label.toLowerCase() });
-	} else if (hover?.kind === "project") {
-		const project = content.projects.find((entry) => entry.id === hover.id);
-		if (project) hint = t("sidebar.hintProject", { project: project.title });
-	}
-
-	return (
-		<div className="border-accent-2 border-l-2 pl-3 font-mono text-accent text-tag leading-prose">
-			{hint}
-		</div>
 	);
 }
 

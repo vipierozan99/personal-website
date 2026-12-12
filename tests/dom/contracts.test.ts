@@ -109,11 +109,7 @@ describe("document structure", () => {
 		}
 	});
 
-	/**
-	 * KNOWN BUG — Sidebar.tsx lists `#projects`, but <Projects /> is commented
-	 * out at routes/index.tsx:28, so nav item 03 scrolls nowhere.
-	 */
-	it.fails("resolves every sidebar anchor to a section on the page", () => {
+	it("resolves every sidebar anchor to a section on the page", () => {
 		const targets = [...home.querySelectorAll('a[href^="#"]')].map((a) =>
 			(a.getAttribute("href") ?? "").slice(1),
 		);
@@ -121,5 +117,19 @@ describe("document structure", () => {
 
 		const missing = targets.filter((id) => !home.querySelector(`#${id}`));
 		expect(missing).toEqual([]);
+	});
+});
+
+describe("view transitions", () => {
+	/**
+	 * A named element is snapshotted into the ::view-transition overlay, which
+	 * no ancestor's overflow clips: inside a capped Panel, every hidden row
+	 * would paint over the page for the length of the transition.
+	 */
+	it("names nothing inside a scroll-capped panel", () => {
+		const named = home.querySelectorAll(
+			'.overflow-y-auto [style*="view-transition-name"]',
+		);
+		expect(named).toHaveLength(0);
 	});
 });

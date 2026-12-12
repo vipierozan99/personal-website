@@ -13,6 +13,8 @@ export function Elsewhere() {
 		<section
 			id="elsewhere"
 			className="flex flex-wrap items-baseline gap-x-10 gap-y-4 border-accent-line border-t pt-6"
+			// Slides with the project rows instead of cross-fading under them.
+			style={{ viewTransitionName: "elsewhere" }}
 		>
 			<span className="font-mono font-semibold text-accent text-tag uppercase tracking-banner">
 				{t("elsewhere.title")}

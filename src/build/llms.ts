@@ -32,9 +32,8 @@ export function renderLlms(
 		[
 			"## Site",
 			"",
-			`- [Home](${url("")}): who I am, current projects, and the topics I want to be talking about.`,
+			`- [Home](${url("")}): who I am and what I've built.`,
 			`- Projects: ${site.projects.map((project) => project.title).join(" · ")}.`,
-			`- Talking about: ${site.topics.map((topic) => topic.label).join(" · ")}.`,
 		].join("\n"),
 		[
 			"## CV",

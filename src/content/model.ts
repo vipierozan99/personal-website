@@ -1,14 +1,9 @@
 import type { ElementNode, MarkdownDocument, Node } from "comark";
 import { resolveAttributes } from "comark/utils";
 // Types only: the zod schemas behind them are build-time, in vite/comark.ts.
-import type {
-	PersonAttrs,
-	ProjectAttrs,
-	SiteFrontmatter,
-	TopicAttrs,
-} from "./schema";
+import type { ProjectAttrs, SiteFrontmatter } from "./schema";
 
-/** "Python · Kafka" / "vox, site" → trimmed items; both separators accepted. */
+/** "Python · Kafka" / "Python, Kafka" → trimmed items; both separators accepted. */
 const splitList = (value: string | undefined): string[] =>
 	(value ?? "")
 		.split(/[·,]/)
@@ -33,24 +28,12 @@ export type Project = Omit<ProjectAttrs, "stack"> & {
 	detail: Fragment;
 };
 
-type Topic = Omit<TopicAttrs, "projects"> & {
-	/** ::project ids this topic cross-lights, and vice versa. */
-	projects: string[];
-	gloss: Fragment;
-};
-
-type PersonLink = { label: string; href: string };
-
-type Person = PersonAttrs & { note: Fragment; links: PersonLink[] };
-
 export type SiteContent = {
 	frontmatter: SiteFrontmatter;
 	/** Everything before the first directive: bio paragraphs, the pull quote,
 	 *  and the lead-in line, split so each can carry its own anchor and style. */
 	intro: { bio: Fragment; quote: Fragment; lead: Fragment };
 	projects: Project[];
-	topics: Topic[];
-	people: Person[];
 };
 
 const isElement = (node: Node): node is ElementNode =>
@@ -76,15 +59,11 @@ const inline = (nodes: Node[]): Fragment =>
 /**
  * Shapes a parsed `site.<locale>.md` into what the sections render, in
  * document order. The Vite plugin has already validated attributes and
- * cross-locale parity; the checks here are the ones that need the joined
- * view — a topic naming a project that does not exist fails the build,
- * because the prerender runs this.
+ * cross-locale parity.
  */
 export function buildContent(doc: SiteDocument): SiteContent {
 	const preamble: ElementNode[] = [];
 	const projects: Project[] = [];
-	const topics: Topic[] = [];
-	const people: Person[] = [];
 
 	for (const node of doc.nodes) {
 		if (!isElement(node)) continue;
@@ -102,33 +81,8 @@ export function buildContent(doc: SiteDocument): SiteContent {
 				});
 				break;
 			}
-			case "topic": {
-				const { projects: related, ...attrs } = attrsOf<TopicAttrs>(node, doc);
-				topics.push({
-					...attrs,
-					projects: splitList(related),
-					gloss: inline(children(node)),
-				});
-				break;
-			}
-			case "person": {
-				const attrs = attrsOf<PersonAttrs>(node, doc);
-				people.push({ ...attrs, ...splitNote(children(node)) });
-				break;
-			}
 			default:
 				preamble.push(node);
-		}
-	}
-
-	const known = new Set(projects.map((project) => project.id));
-	for (const topic of topics) {
-		for (const id of topic.projects) {
-			if (!known.has(id)) {
-				throw new Error(
-					`site.${doc.frontmatter.locale}.md: topic #${topic.id} names unknown project "${id}"`,
-				);
-			}
 		}
 	}
 
@@ -136,8 +90,6 @@ export function buildContent(doc: SiteDocument): SiteContent {
 		frontmatter: doc.frontmatter,
 		intro: splitIntro(preamble),
 		projects,
-		topics,
-		people,
 	};
 }
 
@@ -152,31 +104,4 @@ function splitIntro(preamble: ElementNode[]): SiteContent["intro"] {
 		quote: inline(children(preamble[at])),
 		lead: { nodes: preamble.slice(at + 1) },
 	};
-}
-
-/**
- * A person's body is the note, except a final paragraph made only of links —
- * that one is the card's link list, kept as data so the layout can stack it
- * under the name rather than leave it inside the prose.
- */
-function splitNote(nodes: Node[]): { note: Fragment; links: PersonLink[] } {
-	const last = nodes.at(-1);
-	if (last && isElement(last) && last[0] === "p") {
-		const parts = children(last).filter(
-			(child) => !(typeof child === "string" && child.trim() === ""),
-		);
-		if (
-			parts.length > 0 &&
-			parts.every((child) => isElement(child) && child[0] === "a")
-		) {
-			return {
-				note: { nodes: nodes.slice(0, -1) },
-				links: (parts as ElementNode[]).map((anchor) => ({
-					label: children(anchor).join(""),
-					href: String(anchor[1].href ?? "#"),
-				})),
-			};
-		}
-	}
-	return { note: { nodes }, links: [] };
 }
