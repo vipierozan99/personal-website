@@ -14,7 +14,7 @@ describe("buildContent", () => {
 	it("shapes projects from the document", async () => {
 		const content = buildContent(await document(source));
 
-		expect(content.projects).toHaveLength(7);
+		expect(content.projects).toHaveLength(8);
 
 		const rowform = content.projects.find(
 			(project) => project.id === "rowform",

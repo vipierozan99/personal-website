@@ -86,6 +86,17 @@ job itself. Spans follow the messaging semantic conventions, metrics cover
 active jobs, outcomes and durations.
 ::
 
+::project{#personal-website title="victor.pierozan.com" meta="Open source · This site" link="Source ↗" year=2026 href="https://github.com/vipierozan99/personal-website" stack="TypeScript · React · Vite · Tailwind"}
+This site. A home page, and a CV that prints to the same A4 pages it renders.
+
+Prerendered React that ships no markdown parser: content is parsed and
+validated at build time, and fields that must match across English, German and
+Portuguese fail the build if they drift. The CV paginates itself in a real
+browser, and the PDFs it prints are committed and checked before every push.
+Each theme is four oklch colours with everything else mixed from them, and
+every inline script is hashed into the CSP.
+::
+
 ::project{#pydantic-unset title="pydantic_unset" meta="Open source · Python" link="Source ↗" year=2024 href="https://github.com/vipierozan99/pydantic_unset" stack="Python · Pydantic"}
 A sentinel for "not provided", distinct from None, that Pydantic understands.
 
