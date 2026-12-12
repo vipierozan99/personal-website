@@ -69,6 +69,9 @@ export default defineConfig({
 					environment: "node",
 					include: ["tests/unit/**/*.test.{ts,tsx}"],
 					setupFiles: ["tests/unit/setup.ts"],
+					// Vitest stubs CSS to "" in node, ?raw included; the palette tests
+					// read the theme's base declarations from the real stylesheet.
+					css: { include: [/src\/index\.css/] },
 					/**
 					 * Pinned, and deliberately west of UTC. `__BUILD_TIME__` is UTC
 					 * midnight while `monthsBetween` reads local calendar fields, so a

@@ -8,6 +8,12 @@ import { createAppRouter } from "./router";
 
 const root = document.getElementById("root")!;
 
+// Its own root outside #root, so it never meets hydration; the branch is
+// constant-folded away in a production build, taking the chunk with it.
+if (import.meta.env.DEV) {
+	void import("./dev/mount").then((dev) => dev.mountThemeJig());
+}
+
 // Awaited before the first render rather than suspended on: a fallback would
 // be markup the prerender never produced. The content chunk is preloaded next
 // to the app bundle, so there is no round trip to hide behind one anyway.
