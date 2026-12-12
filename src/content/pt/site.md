@@ -1,9 +1,9 @@
 ---
 locale: pt
-role: Technical lead · Berlin
-subtitle: Backend and systems engineer in Berlin.
-location: Berlin, since 2022.
-before: "Before: Joinville, Aachen."
+role: Engenheiro de software · Berlim
+subtitle: Ensinando areia a pensar
+location: Berlim, desde 2022.
+before: "Antes: Joinville, Aachen."
 person:
   name: Victor Pierozan
   email: victorpierozan@gmail.com
@@ -13,32 +13,36 @@ person:
   paper: https://ieeexplore.ieee.org/document/9965059
 ---
 
-The software I like writing is the kind where I get to see what it did. I
-started shipping at an agency during college, building React and React Native
-apps for a national broadcaster and a bank, usually handed whatever nobody
-there had done before. My mechatronics degree at UFSC, with a year at RWTH
-Aachen, moved the feedback to machines: research on Renault ECU data, detecting
-faults and engine knock, and later leaks found in a water network's flow
-telemetry.
+Comecei a entregar software numa agência ainda na faculdade, fazendo apps em
+React e React Native para uma emissora nacional e um banco, quase sempre com
+aquilo que ninguém lá tinha feito antes. A graduação em Engenharia Mecatrônica
+na UFSC, com um semestre na RWTH Aachen, me levou para mais perto das máquinas,
+pesquisando falhas e detonação do motor em dados de ECU da Renault e, depois,
+vazamentos na telemetria de vazão de uma rede de água.
 
-Then four years at Noah Labs in Berlin, where it was clinicians and patients,
-on a medical device platform for heart failure. I started on its backend,
-written from an empty repository, moved across to its clinician and patient
-apps, and ended as technical lead of four, designing Vox, the platform's voice
-biomarker for heart-failure deterioration, end to end. More than 2,000 patients
-were followed through it, and clinicians saw each of them in one place: implant
-transmissions from four vendors, readings from their home devices and what
-their voice was saying, next to medication plans, questionnaires and escalating
-alerts. So it had to be right: no data lost or duplicated, no implant gone
-quiet unnoticed. Then it had to stay right as the team grew, which meant making
-correctness cheap: a preview environment for every pull request, a simulated
-patient through the whole pipeline, and regulatory evidence that CI produces
-on its own.
+Depois, quatro anos na Noah Labs em Berlim, numa plataforma de dispositivo
+médico para insuficiência cardíaca. Comecei no backend, do zero, passei para os
+apps de médicos e pacientes e terminei como tech lead de um time pequeno. A
+última grande peça foi o Vox, o biomarcador de voz da plataforma, em que o
+modelo vinha do P&D e o meu trabalho era transformá-lo em algo que pacientes
+pudessem usar de verdade, desenhando a arquitetura, a infraestrutura e o deploy.
 
-> What I care about is software that works, correctly and all the time, and
-> that's also comfortable to build in and fast enough to respect the hardware
-> it runs on. Those pull in the same direction far more often than people
-> assume.
+Mais de 2.000 pacientes foram acompanhados por ela. Os médicos viam cada um num
+só lugar: transmissões de implantes de quatro fabricantes, medições dos
+aparelhos que eles tinham em casa e o que a voz deles estava dizendo, ao lado
+dos planos de medicação, questionários e alertas.
+
+Então tinha que estar certo, nenhum dado perdido ou duplicado, nenhum implante
+ficando em silêncio sem ninguém perceber. Depois tinha que continuar certo
+enquanto o time crescia, e isso significava tornar a corretude barata: um
+ambiente de preview para cada pull request, migrations & releases automatizados,
+um paciente simulado passando pelo pipeline inteiro e evidência regulatória que
+o CI produz sozinho.
+
+> O que me importa é software que funciona, corretamente e o tempo todo, e que
+> também seja confortável de construir e rápido o bastante para respeitar o
+> hardware onde roda. Essas coisas apontam na mesma direção muito mais vezes do
+> que as pessoas imaginam.
 
 
 ::project{#karpaoke title="Karpaoke" meta="Side project" link="Source ↗" year=2026 href="https://github.com/vipierozan99/karpaoke" stack="Rust · Python · Audio analysis · 3D simulation"}
