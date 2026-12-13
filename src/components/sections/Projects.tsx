@@ -1,6 +1,7 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import clsx from "clsx";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { DEFAULT_LOCALE } from "../../content/load";
 import type { Project } from "../../content/model";
 import { useLanguage } from "../../lib/lang-context";
 import { byYear } from "../../lib/sort";
@@ -10,7 +11,7 @@ import { SectionHeader } from "../SectionHeader";
 import { headerButton } from "../styles";
 
 export function Projects() {
-	const { content, t } = useLanguage();
+	const { content, t, lang, pending } = useLanguage();
 	const [newestFirst, setNewestFirst] = useState(true);
 	const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
 
@@ -21,19 +22,75 @@ export function Projects() {
 
 	const allOpen = open.size === content.projects.length;
 
+	// The URL hash names the project last opened, so the address bar is always
+	// a link to it. Replace, not push: toggling rows isn't navigation. No
+	// transition or scroll either, the row is already where the reader is.
+	const navigate = useNavigate();
+	const hash = useRouterState({ select: (state) => state.location.hash });
+	const setHash = (next: string) =>
+		navigate({
+			to: ".",
+			search: true,
+			hash: next,
+			replace: true,
+			resetScroll: false,
+			hashScrollIntoView: false,
+			viewTransition: false,
+		});
+
+	// A hash arriving from outside (a shared link, back/forward) opens its
+	// project. One opened by a click is already open, so this does nothing.
+	// Keyed on the hash alone: re-running on `open` would reopen a row in the
+	// render between its collapse and the hash clearing.
+	const openNow = useRef(open);
+	openNow.current = open;
+	const scrollTo = useRef<string | null>(null);
+	useEffect(() => {
+		if (!content.projects.some((project) => project.id === hash)) return;
+		if (openNow.current.has(hash)) return;
+		setOpen((current) => new Set(current).add(hash));
+		scrollTo.current = hash;
+	}, [hash, content.projects]);
+
+	// Scrolled only once the language the URL asks for is on screen: a
+	// `?lang=de#id` link lands on English, and the German swap reflows
+	// everything above the row.
+	const urlLang = useRouterState({
+		select: (state) =>
+			(state.location.search as { lang?: string }).lang ?? DEFAULT_LOCALE,
+	});
+	const settled = lang === urlLang && !pending;
+	useEffect(() => {
+		if (!settled || !scrollTo.current) return;
+		const id = scrollTo.current;
+		scrollTo.current = null;
+		const row = document.getElementById(id);
+		row?.scrollIntoView({ block: "start" });
+		// Near the bottom the page is too short to bring the row up until its
+		// detail has opened; finish the scroll once it has.
+		document
+			.getElementById(`${id}-detail`)
+			?.addEventListener(
+				"transitionend",
+				() => row?.scrollIntoView({ block: "start", behavior: "smooth" }),
+				{ once: true },
+			);
+	});
+
 	return (
 		<section id="projects" className="flex flex-col">
 			<SectionHeader label={t("projects.title")}>
 				<button
 					type="button"
 					className={headerButton}
-					onClick={() =>
+					onClick={() => {
+						if (allOpen && open.has(hash)) setHash("");
 						setOpen(
 							allOpen
 								? new Set()
 								: new Set(content.projects.map((project) => project.id)),
-						)
-					}
+						);
+					}}
 				>
 					{allOpen ? t("projects.collapseAll") : t("projects.expandAll")}
 				</button>
@@ -51,13 +108,16 @@ export function Projects() {
 						key={project.id}
 						project={project}
 						open={open.has(project.id)}
-						toggle={() =>
+						toggle={() => {
+							const opening = !open.has(project.id);
+							if (opening) setHash(project.id);
+							else if (hash === project.id) setHash("");
 							setOpen((current) => {
 								const next = new Set(current);
 								if (!next.delete(project.id)) next.add(project.id);
 								return next;
-							})
-						}
+							});
+						}}
 					/>
 				))}
 			</div>
@@ -76,7 +136,9 @@ function Row({
 }) {
 	return (
 		<div
-			className="border-rule-2 border-b"
+			id={project.id}
+			// Clear of the sticky header when a link scrolls the row into view.
+			className="scroll-mt-header border-rule-2 border-b"
 			// Only the sort runs a view transition; expanding is a CSS transition,
 			// because a view transition takes every click for its whole run.
 			style={{ viewTransitionName: `proj-${project.id}` }}
