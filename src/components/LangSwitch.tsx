@@ -66,7 +66,7 @@ export function LangSwitch() {
 	};
 
 	const pill =
-		"cursor-pointer rounded-full border px-2 py-1 font-mono text-tag tracking-tag transition-colors duration-150";
+		"cursor-pointer whitespace-nowrap rounded-full border px-2 py-1 font-mono text-tag tracking-tag transition-colors duration-150";
 
 	return (
 		<div ref={root} className="relative">
