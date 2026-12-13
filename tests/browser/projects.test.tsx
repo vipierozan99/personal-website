@@ -1,3 +1,9 @@
+import {
+	createMemoryHistory,
+	createRootRoute,
+	createRouter,
+	RouterProvider,
+} from "@tanstack/react-router";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
@@ -31,9 +37,15 @@ const wait = (ms: number) =>
 
 let host: HTMLDivElement;
 let root: Root;
+// The rows write their hash through the router.
+const makeRouter = (url: string) =>
+	createRouter({
+		routeTree: createRootRoute({ component: Projects }),
+		history: createMemoryHistory({ initialEntries: [url] }),
+	});
+let router: ReturnType<typeof makeRouter>;
 
-beforeEach(async () => {
-	document.documentElement.style.setProperty("--anim", "1");
+const mount = async (url: string) => {
 	const language = {
 		lang: "en",
 		content: {
@@ -46,22 +58,33 @@ beforeEach(async () => {
 	host = document.createElement("div");
 	host.style.width = "560px";
 	document.body.append(host);
+	router = makeRouter(url);
+	await router.load();
 	root = createRoot(host);
 	act(() =>
 		root.render(
 			<LanguageContext.Provider value={language}>
-				<Projects />
+				<RouterProvider router={router} />
 			</LanguageContext.Provider>,
 		),
 	);
 	// A transition needs a computed "before" style; clicking in the same task
 	// as the mount would snap open and test nothing.
 	await wait(0);
+};
+
+const unmount = () => {
+	act(() => root.unmount());
+	host.remove();
+};
+
+beforeEach(async () => {
+	document.documentElement.style.setProperty("--anim", "1");
+	await mount("/");
 });
 
 afterEach(() => {
-	act(() => root.unmount());
-	host.remove();
+	unmount();
 	document.documentElement.style.removeProperty("--anim");
 });
 
@@ -120,5 +143,32 @@ describe("expanding a project", () => {
 		act(() => toggle().click());
 		expect(running()).toHaveLength(0);
 		expect(height()).toBeGreaterThan(0);
+	});
+});
+
+describe("linking to a project", () => {
+	const expanded = (id: string) =>
+		host
+			.querySelector(`button[aria-controls="${id}-detail"]`)
+			?.getAttribute("aria-expanded");
+
+	it("opens the project a shared link names", async () => {
+		unmount();
+		await mount("/#two");
+		expect(expanded("two")).toBe("true");
+		expect(expanded("one")).toBe("false");
+	});
+
+	it("writes the opened row to the hash and clears it on close", async () => {
+		const length = router.history.length;
+		act(() => toggle().click());
+		await wait(0);
+		expect(router.state.location.hash).toBe("one");
+
+		act(() => toggle().click());
+		await wait(0);
+		expect(router.state.location.hash).toBe("");
+		// Replaced, never pushed: toggling rows is not navigation.
+		expect(router.history.length).toBe(length);
 	});
 });
