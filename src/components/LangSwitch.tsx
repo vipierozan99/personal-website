@@ -1,7 +1,12 @@
-import { useNavigate } from "@tanstack/react-router";
+import { useNavigate, useRouterState } from "@tanstack/react-router";
 import clsx from "clsx";
 import { useEffect, useId, useRef, useState } from "react";
-import { DEFAULT_LOCALE, localeLabel, siteContent } from "../content/load";
+import {
+	cvContent,
+	DEFAULT_LOCALE,
+	localeLabel,
+	siteContent,
+} from "../content/load";
 import { useLanguage, useT } from "../lib/lang-context";
 import type { ExtraLang } from "../routes/__root";
 
@@ -23,6 +28,15 @@ export function LangSwitch() {
 	const trigger = useRef<HTMLButtonElement>(null);
 	const root = useRef<HTMLDivElement>(null);
 	const menuId = useId();
+	// On the CV the document has to be warm too, or the switch waits on its
+	// chunk behind the overlay and fades twice. A locale with no CV is a no-op.
+	const onCv = useRouterState({
+		select: (state) => state.location.pathname.startsWith("/cv"),
+	});
+	const warm = (code: string) => {
+		prefetch(code);
+		if (onCv) cvContent.prefetch(code);
+	};
 
 	// Escape and a click anywhere else close the menu; Escape returns focus to
 	// the trigger, a click elsewhere leaves it wherever the click put it.
@@ -80,10 +94,10 @@ export function LangSwitch() {
 				// Warms every language the menu can offer, so the first pick is
 				// already cached whichever one it is.
 				onPointerEnter={() => {
-					for (const code of siteContent.LOCALES) prefetch(code);
+					for (const code of siteContent.LOCALES) warm(code);
 				}}
 				onFocus={() => {
-					for (const code of siteContent.LOCALES) prefetch(code);
+					for (const code of siteContent.LOCALES) warm(code);
 				}}
 				className={clsx(
 					pill,
@@ -124,8 +138,8 @@ export function LangSwitch() {
 							lang={code}
 							aria-current={current || undefined}
 							onClick={() => select(code)}
-							onPointerEnter={() => prefetch(code)}
-							onFocus={() => prefetch(code)}
+							onPointerEnter={() => warm(code)}
+							onFocus={() => warm(code)}
 							className={clsx(
 								pill,
 								current
