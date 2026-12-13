@@ -12,7 +12,7 @@ import { PAGINATION } from "../components/cv/pagination.generated";
 import { Sheet, SheetFooter } from "../components/cv/Sheet";
 import { Header } from "../components/Header";
 import type { CvDocument } from "../content/cv-model";
-import { cvContent } from "../content/load";
+import { cvContent, DEFAULT_LOCALE } from "../content/load";
 import { useLanguage } from "../lib/lang-context";
 import { crossfade } from "../lib/transitions";
 import { useNow } from "../lib/useNow";
@@ -89,49 +89,45 @@ function CvPage() {
 }
 
 /**
- * The CV document that trails the selected language, mirroring the site
- * content's swap machinery: a cached switch happens inside one cross-fade,
- * an uncached one shows the overlay while the chunk loads, and chunks that
- * land out of order are discarded (`wanted`). PT has no CV — the loader
- * serves the English document, so the PDF link and `lang` attribute follow
+ * The CV document for the selected language. A cached one is read during
+ * render, so it changes in the same commit as the site content and rides the
+ * provider's cross-fade; swapping it from an effect instead started a second
+ * view transition that skipped the first. Only an uncached switch takes the
+ * overlay and a cross-fade of its own once the chunk lands, and chunks that
+ * land out of order are discarded (`wanted`).
+ *
+ * PT has no CV and reads the English one, resolved here up front: the
+ * loader's fallback is not cached under "pt", so asking for it would look
+ * like a load every time. The PDF link and `lang` attribute follow
  * `doc.frontmatter.locale`, not the selection.
  */
 function useCvDocument(lang: string) {
-	const [doc, setDoc] = useState<CvDocument | null>(
-		() => cvContent.cached(lang) ?? cvContent.cached("en") ?? null,
+	const target = cvContent.LOCALES.includes(lang) ? lang : DEFAULT_LOCALE;
+	const ready = cvContent.cached(target);
+	// The last document on screen, held while an uncached one loads.
+	const [shown, setShown] = useState<CvDocument | null>(
+		() => ready ?? cvContent.cached(DEFAULT_LOCALE) ?? null,
 	);
-	const [pending, setPending] = useState(doc === null);
-	const wanted = useRef<string | null>(null);
+	const [failed, setFailed] = useState<string | null>(null);
+	const wanted = useRef(target);
 
-	// `doc` is deliberately not a dependency: the effect answers the
-	// selection, not its own writes.
-	// biome-ignore lint/correctness/useExhaustiveDependencies: see above
 	useEffect(() => {
-		wanted.current = lang;
-
-		const swap = (loaded: CvDocument) =>
-			crossfade(() => {
-				setDoc(loaded);
-				setPending(false);
-			});
-
-		const cached = cvContent.cached(lang);
+		wanted.current = target;
+		const cached = cvContent.cached(target);
 		if (cached) {
-			if (cached !== doc) swap(cached);
-			else setPending(false);
+			setShown(cached);
 			return;
 		}
-
-		setPending(true);
 		cvContent
-			.load(lang)
+			.load(target)
 			.then((loaded) => {
-				if (wanted.current === lang) swap(loaded);
+				if (wanted.current === target) crossfade(() => setShown(loaded));
 			})
 			.catch(() => {
-				if (wanted.current === lang) setPending(false);
+				// Keep the last document rather than an overlay that never lifts.
+				if (wanted.current === target) setFailed(target);
 			});
-	}, [lang]);
+	}, [target]);
 
-	return { doc, pending };
+	return { doc: ready ?? shown, pending: !ready && failed !== target };
 }
