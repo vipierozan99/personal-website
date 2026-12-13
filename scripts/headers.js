@@ -20,6 +20,7 @@ const HEADERS = "dist/_headers";
 const DOCUMENTS = [
 	{ file: "dist/index.html", expected: 2 },
 	{ file: "dist/cv/index.html", expected: 3 },
+	{ file: "dist/404.html", expected: 2 },
 ];
 
 const hashes = [

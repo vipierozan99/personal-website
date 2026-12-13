@@ -39,6 +39,13 @@ const FIT_SCRIPT = `  <script>
 const ROUTES = [
 	{ path: "/", file: `${OUT}/index.html` },
 	{ path: "/cv", file: `${OUT}/cv/index.html`, headExtra: FIT_SCRIPT },
+	// Any unmatched path renders the not-found page; Cloudflare serves this
+	// file, with a 404 status, for every path it has no asset for.
+	{
+		path: "/404",
+		file: `${OUT}/404.html`,
+		headExtra: '  <meta name="robots" content="noindex">',
+	},
 ];
 
 const template = readFileSync(`${OUT}/index.html`, "utf8");

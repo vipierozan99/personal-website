@@ -42,5 +42,10 @@
 		"present": "present",
 		"years": "{count, plural, one {# yr} other {# yr}}",
 		"months": "{count, plural, one {# mo} other {# mo}}"
+	},
+	"notFound": {
+		"title": "Page not found",
+		"body": "There's nothing at this address.",
+		"home": "Back to the home page →"
 	}
 }

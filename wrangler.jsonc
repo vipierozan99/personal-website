@@ -1,0 +1,12 @@
+// Read by Workers Builds on deploy. The Worker serves dist/ as static assets
+// and honours its _headers and _redirects; this file exists for the one
+// setting the dashboard's defaults get wrong: without it an unknown path is an
+// empty 404 rather than dist/404.html.
+{
+	"name": "personal-website",
+	"compatibility_date": "2026-12-01",
+	"assets": {
+		"directory": "./dist",
+		"not_found_handling": "404-page"
+	}
+}

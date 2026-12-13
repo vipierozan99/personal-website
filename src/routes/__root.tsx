@@ -1,5 +1,6 @@
 import { createRootRouteWithContext, Outlet } from "@tanstack/react-router";
 import type { i18n as I18n } from "i18next";
+import { NotFound } from "../components/NotFound";
 import { LanguageProvider } from "../lib/lang";
 
 export type ExtraLang = "de" | "pt";
@@ -13,6 +14,7 @@ export const Route = createRootRouteWithContext<{ i18n: I18n }>()({
 	validateSearch: (search: Record<string, unknown>): { lang?: ExtraLang } =>
 		isExtraLang(search.lang) ? { lang: search.lang } : {},
 	component: Root,
+	notFoundComponent: NotFound,
 });
 
 function Root() {
