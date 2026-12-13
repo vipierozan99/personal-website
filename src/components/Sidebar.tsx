@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import portrait from "../assets/portrait.jpeg";
 import portrait400 from "../assets/portrait-400.avif";
 import portrait600 from "../assets/portrait-600.avif";
 import portrait833 from "../assets/portrait-833.avif";
+import portraitJpeg from "../assets/portrait-833.jpg";
 import { useLanguage } from "../lib/lang-context";
 import { useCopy } from "../lib/useCopy";
 
@@ -15,10 +15,11 @@ export function Sidebar() {
 		// what sticks below the 54px header while the columns scroll.
 		<aside className="h-full">
 			<div className="sticky top-20 flex flex-col gap-6">
-				<div className="flex aspect-4/5 items-end justify-center border border-accent-line">
-					{/* AVIF from scripts/portrait.sh; the JPEG master is only the
-					    fallback. sizes: the 16–19rem column from md up, else the
-					    page width less the gutters. */}
+				<div className="relative aspect-4/5 overflow-hidden border border-accent-line">
+					{/* All from scripts/portrait.sh: AVIF, with a JPEG for engines
+					    without it. sizes: the 16–19rem column from md up, else the
+					    page width less the gutters. Absolute, so the frame stays 4:5
+					    whatever shape the photo is; cover crops it from the centre. */}
 					<picture className="contents">
 						<source
 							type="image/avif"
@@ -26,12 +27,12 @@ export function Sidebar() {
 							sizes="(min-width: 48rem) 19rem, calc(100vw - 2.5rem)"
 						/>
 						<img
-							src={portrait}
+							src={portraitJpeg}
 							alt={t("sidebar.portrait")}
 							width={833}
-							height={1041}
+							height={1480}
 							decoding="async"
-							className="h-full w-full object-cover"
+							className="absolute inset-0 h-full w-full object-cover"
 						/>
 					</picture>
 				</div>

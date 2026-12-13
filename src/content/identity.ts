@@ -45,7 +45,7 @@ export const IDENTITY = {
 	additionalName: "Elízio",
 	familyName: "Pierozan",
 	address: { locality: "Berlin", region: "Berlin", country: "DE" },
-	image: { path: "/profile.jpeg", width: 544, height: 726 },
+	image: { path: "/profile.jpeg", width: 600, height: 800 },
 	knowsLanguage: ["pt-BR", "en"],
 	nationality: ["Brazil", "Italy"],
 	sameAs: ["https://github.com/vipierozan99"],
