@@ -55,6 +55,26 @@ column sized by eye overshoots badly. JetBrains Mono's advance is 0.6em against
 - Monospace measurably helps dyslexic readers — consistent spacing reduces
   visual crowding. ([Rello & Baeza-Yates][rello])
 
+## Narrow screens
+
+The numbers above are set for a desktop column. On a phone some give way, and
+this is the order they give way in.
+
+- **Size beats measure.** Body stays ≥16px and the measure takes the loss: a
+  375px phone fits ~33ch of 16px mono after the gutters, well under 60ch, and
+  that is accepted. Don't shrink type to win characters back.
+- **Leading doesn't follow the measure down.** Short lines could take less,
+  but the mono correction is about flat word shapes, which a narrow column
+  doesn't fix. 1.75 stays.
+- **10px is the floor.** Nothing goes below `--text-tag`. It is for metadata a
+  reader scans (tags, years, stack chips, nav), never for sentences.
+- **Tap targets ≥24×24 CSS px** ([WCAG 2.5.8][258]), 44 where it's cheap.
+  Small text can still have a large target: pad the link, not the type.
+  Exempt: links inside a sentence, and targets spaced so a 24px circle on
+  each doesn't overlap its neighbour's.
+- **Nothing only on hover.** Touch has no hover; hover-only styling goes in
+  `@media (hover: hover)`, and whatever it reveals must be reachable without it.
+
 ## Justification
 
 Don't. In a monospace especially: there is zero glyph-width flexibility, so
@@ -86,6 +106,7 @@ lists justified text as failure technique [F88][f88]. If it must be justified,
 [measure]: http://webtypography.net/2.1.2
 [gf]: https://fonts.google.com/knowledge/using_type/understanding_measure_line_length
 [144]: https://www.w3.org/WAI/WCAG21/Understanding/resize-text.html
+[258]: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
 [smash]: https://www.smashingmagazine.com/2023/11/addressing-accessibility-concerns-fluid-type/
 [mono]: https://madegooddesigns.com/monospaced-vs-proportional-fonts/
 [tmw]: https://wickstrom.tech/2024-09-26-how-i-built-the-monospace-web.html

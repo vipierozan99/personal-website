@@ -299,8 +299,9 @@
 	 */
 	--text-tag: 0.625rem; /* 10px — ALL mono UI: tags, labels, pills, nav */
 	--text-title: 1.375rem; /* 22px — serif headings: project titles */
-	--text-lede: clamp(1.1875rem, 2.5vw, 1.375rem); /* subtitle, pull quote */
-	--text-display: clamp(2.375rem, 6vw, 3.875rem); /* the h1 */
+	/* subtitle, pull quote */
+	--text-lede: clamp(1.1875rem, 1rem + 0.5vw, 1.375rem);
+	--text-display: clamp(2.375rem, 1rem + 4vw, 3.875rem); /* the h1 */
 
 	/*
 	 * em, always — tracking must follow its own font size. A monospace carries
@@ -338,11 +339,11 @@
 
 /*
  * Which of the two display stand-ins is the closer imitation, handed over at the
- * size where they are equally wrong. The h1 is 38px up to a 633px viewport and
- * 62px past 1033px; in between it slides, and Newsreader's x-height slides with
+ * size where they are equally wrong. The h1 is 38px up to a 550px viewport and
+ * 62px past 1150px; in between it slides, and Newsreader's x-height slides with
  * it, from 0.4688em to 0.5em. The faces are matched to those two ends, so the
- * crossover is the middle of that range — an h1 of 48px, which 6vw reaches at
- * 800px — and switching there is what holds the whole span inside about 3%
+ * crossover is the middle of that range — an h1 of 48px, which 1rem + 4vw
+ * reaches at 800px — and switching there is what holds the whole span inside about 3%
  * rather than leaving 6% at one end of the slide.
  *
  * Re-pointing the token rather than giving the h1 a second class: what changes
