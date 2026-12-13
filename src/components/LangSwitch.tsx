@@ -74,7 +74,7 @@ export function LangSwitch() {
 				ref={trigger}
 				type="button"
 				aria-expanded={open}
-				aria-controls={open ? menuId : undefined}
+				aria-controls={menuId}
 				aria-label={t("header.language")}
 				onClick={() => setOpen((was) => !was)}
 				// Warms every language the menu can offer, so the first pick is
@@ -91,43 +91,53 @@ export function LangSwitch() {
 				)}
 			>
 				{localeLabel(lang)}
-				<span aria-hidden="true" className="text-[0.7rem] leading-none">
+				<span
+					aria-hidden="true"
+					className={clsx(
+						"text-[0.7rem] leading-none transition-[rotate] duration-150",
+						open && "rotate-180",
+					)}
+				>
 					▾
 				</span>
 			</button>
 
 			{/* A disclosure of buttons rather than a listbox: buttons are already
 			    focusable and already announced, and the roles a listbox wants
-			    would promise a keyboard model this does not implement. */}
-			{open ? (
-				<div
-					id={menuId}
-					className="absolute top-full right-0 z-20 mt-1 flex flex-col gap-1 rounded-card border border-accent-line bg-paper-2 p-1"
-				>
-					{siteContent.LOCALES.map((code) => {
-						const current = code === lang;
-						return (
-							<button
-								key={code}
-								type="button"
-								lang={code}
-								aria-current={current || undefined}
-								onClick={() => select(code)}
-								onPointerEnter={() => prefetch(code)}
-								onFocus={() => prefetch(code)}
-								className={clsx(
-									pill,
-									current
-										? "border-accent bg-accent text-on-accent"
-										: "border-transparent bg-transparent text-accent hover:border-accent",
-								)}
-							>
-								{localeLabel(code)}
-							</button>
-						);
-					})}
-				</div>
-			) : null}
+			    would promise a keyboard model this does not implement. Always
+			    mounted so closing animates too; inert and invisible keep the
+			    closed menu out of the tab order and the a11y tree. */}
+			<div
+				id={menuId}
+				inert={!open}
+				className={clsx(
+					"absolute top-full right-0 z-20 mt-1 flex origin-top-right flex-col gap-1 rounded-card border border-accent-line bg-paper-2 p-1 transition-[opacity,scale,translate,visibility] duration-150 ease-out",
+					!open && "invisible -translate-y-1 scale-95 opacity-0",
+				)}
+			>
+				{siteContent.LOCALES.map((code) => {
+					const current = code === lang;
+					return (
+						<button
+							key={code}
+							type="button"
+							lang={code}
+							aria-current={current || undefined}
+							onClick={() => select(code)}
+							onPointerEnter={() => prefetch(code)}
+							onFocus={() => prefetch(code)}
+							className={clsx(
+								pill,
+								current
+									? "border-accent bg-accent text-on-accent"
+									: "border-transparent bg-transparent text-accent hover:border-accent",
+							)}
+						>
+							{localeLabel(code)}
+						</button>
+					);
+				})}
+			</div>
 		</div>
 	);
 }

@@ -272,8 +272,8 @@ export const cvLocales = () =>
 
 /**
  * Switches the page to `locale` the way a reader does: the languages live
- * behind a disclosure in the header, so the menu has to be opened before the
- * option it holds exists to be clicked.
+ * behind a disclosure in the header, so the menu has to be opened before its
+ * options will take a click.
  */
 export const select = (locale) => `(async () => {
   const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
@@ -281,16 +281,22 @@ export const select = (locale) => `(async () => {
     [...document.querySelectorAll("header button[lang]")].find(
       (button) => button.lang === ${JSON.stringify(locale)},
     );
+  const trigger = () => document.querySelector("header button[aria-expanded]");
   // Polled rather than clicked once and hoped: the trigger ships in the
-  // prerendered markup, so a click that lands before hydration opens nothing,
-  // and giving up after one frame turns that race into a TypeError instead of
-  // a retry.
-  for (let attempt = 0; attempt < 60 && !option(); attempt++) {
-    document.querySelector("header button[aria-expanded]")?.click();
+  // prerendered markup, so a click that lands before hydration opens nothing.
+  // The options are in that markup too (the menu stays mounted to animate
+  // out), so only aria-expanded flipping proves React took the click.
+  for (
+    let attempt = 0;
+    attempt < 60 && trigger()?.getAttribute("aria-expanded") !== "true";
+    attempt++
+  ) {
+    trigger()?.click();
     await frame();
   }
   const chosen = option();
-  if (!chosen) throw new Error("no ${locale} option in the language menu");
+  if (trigger()?.getAttribute("aria-expanded") !== "true" || !chosen)
+    throw new Error("no ${locale} option in the language menu");
   chosen.click();
 })()`;
 
