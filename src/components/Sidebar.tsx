@@ -26,11 +26,11 @@ export function Sidebar() {
 					{content.frontmatter.before}
 				</div>
 
-				<div className="flex flex-col gap-2 font-mono text-ink-3 text-tag">
+				<div className="flex flex-col gap-3 font-mono text-ink-3 text-tag">
 					<CopyEmailRow email={person.email} />
 					<a
 						href={person.github.href}
-						className="flex justify-between text-ink-3 hover:text-accent hover:no-underline"
+						className="tap-y flex justify-between text-ink-3 hover:text-accent hover:no-underline"
 					>
 						<span>{person.github.label}</span>
 						<span className="text-mut-2" aria-hidden>
@@ -40,7 +40,7 @@ export function Sidebar() {
 					<Link
 						to="/cv"
 						search
-						className="flex justify-between text-ink-3 hover:text-accent hover:no-underline"
+						className="tap-y flex justify-between text-ink-3 hover:text-accent hover:no-underline"
 					>
 						<span>{t("elsewhere.cvLink").replace(" →", "")}</span>
 						<span className="text-mut-2" aria-hidden>
@@ -61,7 +61,7 @@ function CopyEmailRow({ email }: { email: string }) {
 			type="button"
 			onClick={copy}
 			title={t("contact.copy")}
-			className="flex cursor-pointer justify-between font-mono text-ink-3 text-tag transition-colors duration-150 hover:text-accent"
+			className="tap-y flex cursor-pointer justify-between font-mono text-ink-3 text-tag transition-colors duration-150 hover:text-accent"
 		>
 			<span>{copied ? t("contact.copied") : email}</span>
 			<span className="text-mut-2" aria-hidden>

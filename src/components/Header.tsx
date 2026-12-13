@@ -5,7 +5,7 @@ import { LangSwitch } from "./LangSwitch";
 import { ThemeToggle } from "./ThemeToggle";
 
 const navLink =
-	"whitespace-nowrap font-mono text-tag uppercase tracking-tag text-mut hover:text-accent hover:no-underline";
+	"tap-y -mx-1.5 whitespace-nowrap px-1.5 font-mono text-tag uppercase tracking-tag text-mut hover:text-accent hover:no-underline";
 
 /** The home route's action: the way in to the CV. */
 export function CvLink() {

@@ -69,7 +69,8 @@ this is the order they give way in.
 - **10px is the floor.** Nothing goes below `--text-tag`. It is for metadata a
   reader scans (tags, years, stack chips, nav), never for sentences.
 - **Tap targets ≥24×24 CSS px** ([WCAG 2.5.8][258]), 44 where it's cheap.
-  Small text can still have a large target: pad the link, not the type.
+  Small text can still have a large target: pad the link, not the type —
+  `tap-y` does it without moving the layout.
   Exempt: links inside a sentence, and targets spaced so a 24px circle on
   each doesn't overlap its neighbour's.
 - **Nothing only on hover.** Touch has no hover; hover-only styling goes in

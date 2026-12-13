@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useLanguage } from "../../lib/lang-context";
 import { useCopy } from "../../lib/useCopy";
 
-const rowLink = "font-mono text-xs";
+const rowLink = "tap-y font-mono text-xs";
 
 export function Elsewhere() {
 	const { content, t } = useLanguage();
@@ -21,7 +21,7 @@ export function Elsewhere() {
 				type="button"
 				onClick={copy}
 				title={t("contact.copy")}
-				className="cursor-pointer font-mono text-ink-3 text-xs transition-colors duration-150 hover:text-accent"
+				className="tap-y cursor-pointer font-mono text-ink-3 text-xs transition-colors duration-150 hover:text-accent"
 			>
 				{copied ? t("contact.copied") : `⧉ ${person.email}`}
 			</button>

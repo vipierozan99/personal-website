@@ -144,7 +144,7 @@ function Row({
 
 /** Internal targets route through the router; everything else is a plain a. */
 function ProjectLink({ href, label }: { href: string; label: string }) {
-	const className = "self-start font-mono text-tag";
+	const className = "tap-y self-start font-mono text-tag";
 	return href.startsWith("/") ? (
 		<Link to={href} search className={className}>
 			{label}
