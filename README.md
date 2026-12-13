@@ -21,8 +21,9 @@ validated at build time.
 | `pnpm lint`         | Biome, formats and lints                               |
 | `pnpm size`         | bundle budgets, these are hard limits                  |
 | `pnpm prepress`     | build, then regenerate the CV pagination and PDFs      |
+| `pnpm og`           | build, then redraw the link-preview card `public/og.jpg` |
 
-`pnpm prepress` needs a local Chrome (set `CHROME_PATH` if it isn't found).
+`pnpm prepress` and `pnpm og` need a local Chrome (set `CHROME_PATH` if it isn't found).
 
 ## Where things are
 
