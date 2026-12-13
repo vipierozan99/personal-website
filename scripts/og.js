@@ -33,7 +33,7 @@ const portrait = readdirSync(`${DIST}/assets`).find((file) =>
 );
 if (!portrait) throw new Error("no portrait-833 in dist/assets; build first");
 
-const escape = (text) =>
+const escapeHtml = (text) =>
 	text.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
 const html = `<!doctype html>
@@ -57,10 +57,10 @@ const html = `<!doctype html>
 		border-left: 2px solid color-mix(in oklab, ${base("accent")} 35%, ${base("paper")}); }
 </style>
 <main>
-	<p class="role">${escape(field("role"))}</p>
+	<p class="role">${escapeHtml(field("role"))}</p>
 	<div>
-		<h1>${escape(field("name"))}</h1>
-		<p class="subtitle">${escape(field("subtitle"))}</p>
+		<h1>${escapeHtml(field("name"))}</h1>
+		<p class="subtitle">${escapeHtml(field("subtitle"))}</p>
 	</div>
 	<p class="site">victor.pierozan.com</p>
 </main>
