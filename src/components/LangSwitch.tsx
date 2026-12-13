@@ -1,4 +1,4 @@
-import { useNavigate, useRouterState } from "@tanstack/react-router";
+import { useNavigate, useRouter, useRouterState } from "@tanstack/react-router";
 import clsx from "clsx";
 import { useEffect, useId, useRef, useState } from "react";
 import {
@@ -8,7 +8,6 @@ import {
 	siteContent,
 } from "../content/load";
 import { useLanguage, useT } from "../lib/lang-context";
-import type { ExtraLang } from "../routes/__root";
 
 /**
  * The menu only navigates; the actual swap lives in LanguageProvider's URL
@@ -24,6 +23,7 @@ export function LangSwitch() {
 	const t = useT();
 	const { lang, prefetch } = useLanguage();
 	const navigate = useNavigate();
+	const router = useRouter();
 	const [open, setOpen] = useState(false);
 	const trigger = useRef<HTMLButtonElement>(null);
 	const root = useRef<HTMLDivElement>(null);
@@ -65,13 +65,16 @@ export function LangSwitch() {
 	const select = (code: string) => {
 		setOpen(false);
 		trigger.current?.focus();
+		// The same page in another language: path, hash and scroll stay. An
+		// href rather than `to: "."`, which resolves to "/" on the not-found
+		// page, where nothing matched.
+		const { pathname, hash } = router.state.location;
+		const search = code === DEFAULT_LOCALE ? "" : `?lang=${code}`;
 		navigate({
-			to: ".",
-			search: (previous) => ({
-				...previous,
-				lang: code === DEFAULT_LOCALE ? undefined : (code as ExtraLang),
-			}),
+			href: `${pathname}${search}${hash ? `#${hash}` : ""}`,
 			replace: true,
+			resetScroll: false,
+			hashScrollIntoView: false,
 			// The swap is LanguageProvider's, inside its own cross-fade once the
 			// chunk is cached; a router transition around the URL change would
 			// only pre-empt it.
