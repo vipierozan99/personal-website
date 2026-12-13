@@ -69,7 +69,10 @@ const toggle = () =>
 	host.querySelector<HTMLButtonElement>(
 		"button[aria-expanded]",
 	) as HTMLButtonElement;
-const detail = () => toggle().nextElementSibling as HTMLElement;
+const detail = () =>
+	document.getElementById(
+		toggle().getAttribute("aria-controls") as string,
+	) as HTMLElement;
 const height = () => detail().getBoundingClientRect().height;
 const running = () =>
 	detail()

@@ -137,7 +137,7 @@
 	--paper-light: oklch(98.5% 0.004 91);
 	--ink-light: oklch(19.5% 0.012 91);
 	--accent-light: oklch(48.7% 0.113 241);
-	--accent-2-light: oklch(56.9% 0.146 246);
+	--accent-2-light: oklch(55.2% 0.141 246);
 	--paper-dark: oklch(26.5% 0.004 91);
 	--ink-dark: oklch(95% 0.012 100);
 	--accent-dark: oklch(74.9% 0.128 261.6);
@@ -619,6 +619,14 @@
 	}
 	a:hover {
 		text-decoration: underline;
+	}
+
+	/* The default ring is a 1px near-black hairline, lost against the accents.
+	   --accent, not --color-accent: naming the theme variable makes Tailwind emit
+	   it on :root, resolved there, and the sheet scope would inherit the page's. */
+	:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
 	}
 
 	/*

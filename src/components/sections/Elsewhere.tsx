@@ -14,9 +14,9 @@ export function Elsewhere() {
 			id="elsewhere"
 			className="flex flex-wrap items-baseline gap-x-10 gap-y-4 border-accent-line border-t pt-6"
 		>
-			<span className="font-mono font-semibold text-accent text-tag uppercase tracking-banner">
+			<h2 className="font-mono font-semibold text-accent text-tag uppercase tracking-banner">
 				{t("elsewhere.title")}
-			</span>
+			</h2>
 			<button
 				type="button"
 				onClick={copy}

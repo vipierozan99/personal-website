@@ -81,36 +81,53 @@ function Row({
 			// because a view transition takes every click for its whole run.
 			style={{ viewTransitionName: `proj-${project.id}` }}
 		>
-			<button
-				type="button"
-				onClick={toggle}
-				aria-expanded={open}
-				className="grid w-full cursor-pointer grid-cols-[2rem_1fr_1rem] items-baseline gap-3 py-3 pr-1.5 text-left transition-colors duration-150 hover:bg-row-hover"
-			>
-				<span className="font-mono text-accent-2 text-tag">{project.year}</span>
-				<span className="flex flex-col gap-1">
-					<span className="flex flex-wrap items-baseline gap-3">
-						<span className="font-serif text-accent text-title">
-							{project.title}
-						</span>
-						<span className="font-mono text-mut text-tag uppercase tracking-tag">
-							{project.meta}
-						</span>
-					</span>
-					<span className="text-ink-3 text-sm leading-normal">
-						<InlineProse value={project.blurb} />
-					</span>
-				</span>
-				<span
-					className="justify-self-end font-mono text-faint text-sm"
-					aria-hidden
+			{/* The disclosure-in-a-heading pattern: headings are how screen-reader
+			    users skim, and labelledby keeps the name to the title rather than
+			    the whole row read out as one string. */}
+			<h3>
+				<button
+					type="button"
+					onClick={toggle}
+					aria-expanded={open}
+					aria-controls={`${project.id}-detail`}
+					aria-labelledby={`${project.id}-title`}
+					aria-describedby={`${project.id}-blurb`}
+					className="grid w-full cursor-pointer grid-cols-[2rem_1fr_1rem] items-baseline gap-3 py-3 pr-1.5 text-left outline-offset-[-2px] transition-colors duration-150 hover:bg-row-hover"
 				>
-					{open ? "−" : "+"}
-				</span>
-			</button>
+					<span className="font-mono text-accent-2 text-tag">
+						{project.year}
+					</span>
+					<span className="flex flex-col gap-1">
+						<span className="flex flex-wrap items-baseline gap-3">
+							<span
+								id={`${project.id}-title`}
+								className="font-serif text-accent text-title"
+							>
+								{project.title}
+							</span>
+							<span className="font-mono text-mut text-tag uppercase tracking-tag">
+								{project.meta}
+							</span>
+						</span>
+						<span
+							id={`${project.id}-blurb`}
+							className="text-ink-3 text-sm leading-normal"
+						>
+							<InlineProse value={project.blurb} />
+						</span>
+					</span>
+					<span
+						className="justify-self-end font-mono text-faint text-sm"
+						aria-hidden
+					>
+						{open ? "−" : "+"}
+					</span>
+				</button>
+			</h3>
 			{/* 0fr→1fr animates the real height, so the rows below and the footer
 			    move with it, and a click mid-run reverses from where it is. */}
 			<div
+				id={`${project.id}-detail`}
 				className={clsx(
 					"grid transition-[grid-template-rows,opacity] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]",
 					open ? "grid-rows-[1fr]" : "grid-rows-[0fr] opacity-0",
